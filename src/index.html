@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dye Another Day</title>
+<meta name="description" content="Design a cloth by the rules of ajrak, then watch it get printed, muddied and dyed.">
+<meta property="og:title" content="Dye Another Day">
+<meta property="og:description" content="Design a cloth by the rules of ajrak, then watch it get printed, muddied and dyed.">
+<meta property="og:image" content="https://ayazai.github.io/dye-another-day/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23141b3f'/><circle cx='16' cy='16' r='12' fill='%238f1318' stroke='%23f0e8d4' stroke-width='2'/><circle cx='16' cy='16' r='4' fill='%23f0e8d4'/></svg>">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <h1>Dye Another Day</h1>
+  <p>Design a cloth by the rules of ajrak, the block-printed cloth of Sindh and Kutch. Then watch it go through the mud and the vats.</p>
+</header>
+
+<div id="stage">
+  <canvas id="cloth" role="img" aria-label="The cloth at the current stage"></canvas>
+</div>
+
+<main>
+  <section id="making" aria-label="How it is made">
+    <div id="now">
+      <div id="keys"><button id="play" class="main">Pause</button><button id="zoom" class="quiet">Look closer</button></div>
+      <div><h2 id="step-name"></h2><p id="step-text" aria-live="polite"></p>
+      <button id="skip" class="link"></button></div>
+    </div>
+    <ol id="rail"></ol>
+  </section>
+
+  <section id="design" aria-label="Your design">
+    <div class="row" id="block-row">
+      <h3>Block</h3>
+      <div id="motifs"></div>
+    </div>
+    <div id="carver" hidden>
+      <canvas id="pad" width="640" height="640" aria-label="Draw your block here"></canvas>
+      <div>
+        <p>Draw anywhere. Each mark is repeated eight ways, so your block meets itself on every side. White lines and stars are added for you.</p>
+        <div id="tools" class="choice" role="radiogroup" aria-label="Mark">
+          <button data-tool="line" role="radio">Dotted line</button><button data-tool="shape" role="radio">Filled shape</button><button data-tool="flower" role="radio">Flower</button>
+        </div>
+        <button id="undo" class="quiet">Undo</button> <button id="clear" class="quiet">Clear</button>
+      </div>
+    </div>
+    <div id="options">
+      <div class="row"><h3>Borders</h3><div class="choice" id="layouts" role="radiogroup" aria-label="Borders"></div></div>
+      <div class="row"><h3>Middle</h3><div class="choice" id="fields" role="radiogroup" aria-label="Middle colour"><button data-field="blue" role="radio">Blue</button><button data-field="red" role="radio">Red</button></div></div>
+      <div class="row"><h3><label for="hand">Printer’s hand</label></h3><div class="slide"><span>steady</span><input id="hand" type="range" min="0" max="1" step="0.05"><span>shaky</span></div></div>
+    </div>
+    <div id="actions">
+      <button id="another" class="main">Carve another</button>
+      <button id="save" class="quiet">Save picture</button>
+      <button id="link" class="quiet">Copy link</button>
+      <span id="said" role="status"></span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <h2>This is not ajrak</h2>
+    <p>Ajrak is made by hand, over many days, by artisan families in Sindh, Pakistan, and in Kutch and Barmer, India. This page only follows some of their rules on a screen. No artisan has checked it. The designs are drawn by code and are not copied from anyone’s blocks. If you like what you see, buy the real thing from the people who make it.</p>
+  </div>
+  <div>
+    <h2>What follows the craft</h2>
+    <p>The order of the stages and what each one does. A grid that sets the repeat. Blocks with the symmetry of a square. Dots all one size. Borders that frame the middle, with deeper bands at the two ends. The names of the two border styles and the six designs.</p>
+  </div>
+  <div>
+    <h2>What is guessed</h2>
+    <p>The exact colours, the shape of every motif, and what fills each border, because the sources name them more than they describe them. The full craft has up to 21 stages. This shows twelve. There is no AI in it.</p>
+  </div>
+  <div>
+    <h2>Where the rules come from</h2>
+    <ul>
+      <li>Noorjehan Bilgrami, <a href="https://core.ac.uk/download/33134596.pdf">Ajrak: Cloth from the Soil of Sindh</a></li>
+      <li>Asra Jan and Bhai Khan Shar, <a href="https://www.kwpublisher.com/uploads/journals/papers/block-printing-in-sindh-ajrak-and-other-contemporaray-products.pdf">Block Printing in Sindh</a></li>
+      <li>Noorani Biswas, <a href="https://slideshare.net/NooraniBiswas/ajrakh-and-dhabla-of-kutch-rajasthan">Ajrakh and Dhabla of Kutch</a></li>
+      <li><a href="https://github.com/AyazAI/dye-another-day#where-the-rules-come-from">The rest, rule by rule</a></li>
+    </ul>
+  </div>
+</footer>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
